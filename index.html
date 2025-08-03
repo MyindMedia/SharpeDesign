@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharpe Design - Embroidery Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- GHL Integration Meta Tags -->
+    <meta name="ghl-integration" content="embroidery-calculator">
+    <meta name="ghl-version" content="1.0">
+</head>
+<body>
+    <div class="calculator-wrapper">
+        <header class="calculator-header">
+            <div class="header-content">
+                <img src="sharpe-design-logo.png" alt="Sharpe Design" class="sharpe-logo">
+                <h1 class="main-title">
+                    <span class="title-icon">✂️</span>
+                    Embroidery Calculator
+                </h1>
+                <p class="subtitle">Professional embroidery pricing with instant quotes</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-list-ol"></i>
+                            Order Details
+                        </h2>
+                        
+                        <div class="input-group">
+                            <label for="quantity" class="input-label">Quantity</label>
+                            <input type="number" id="quantity" class="input-field" min="1" value="1" placeholder="Enter quantity">
+                            <div class="input-help">Number of pieces to embroider</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">
+                                <i class="fas fa-ruler-combined"></i>
+                                Embroidery Size
+                            </label>
+                            <div class="size-inputs">
+                                <div class="size-input-group">
+                                    <input type="number" id="embroideryWidth" class="size-input" placeholder="Width" min="0.5" max="20" step="0.1" value="3">
+                                    <span class="size-unit">inches</span>
+                                </div>
+                                <span class="size-separator">×</span>
+                                <div class="size-input-group">
+                                    <input type="number" id="embroideryHeight" class="size-input" placeholder="Height" min="0.5" max="20" step="0.1" value="2">
+                                    <span class="size-unit">inches</span>
+                                </div>
+                            </div>
+                            <div class="input-help">Actual size of the embroidered design</div>
+                        </div>
+
+                        <div class="input-group image-upload-section">
+                            <label class="input-label">
+                                <span class="label-icon">📷</span>
+                                Design Image (Optional)
+                            </label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <div class="upload-icon">📁</div>
+                                    <div class="upload-text">
+                                        <strong>Drop your design here</strong> or click to browse
+                                    </div>
+                                    <div class="upload-hint">
+                                        Supports JPG, PNG, SVG files
+                                    </div>
+                                </div>
+                                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="image-preview" id="imagePreview" style="display: none;">
+                                <div class="preview-header">
+                                    <span class="preview-title">Design Preview</span>
+                                    <button type="button" class="remove-image" id="removeImage">✕</button>
+                                </div>
+                                <div class="preview-content">
+                                    <img id="previewImg" alt="Design preview">
+                                    <div class="analysis-info" id="analysisInfo">
+                                        <div class="analysis-loading">
+                                            <div class="spinner"></div>
+                                            Analyzing design...
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="stitchCount" class="input-label">Stitch Count</label>
+                            <input type="number" id="stitchCount" class="input-field" min="1000" value="6000" placeholder="Enter stitch count">
+                            <div class="input-help">Total number of stitches (6k minimum)</div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-plus-circle"></i>
+                            Additional Services
+                        </h2>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="patchSewing" class="checkbox-input">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">Patch Sewing</span>
+                                <span class="checkbox-price">+$2.00</span>
+                            </label>
+
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="multiColor" class="checkbox-input">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">More than 5 Colors</span>
+                                <span class="checkbox-price">+$0.50</span>
+                            </label>
+
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="bulkyItems" class="checkbox-input">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">Jackets & Bulky Items</span>
+                                <span class="checkbox-price">+$0.50</span>
+                            </label>
+
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="backpacksTotes" class="checkbox-input">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">Backpacks & Totes</span>
+                                <span class="checkbox-price">+$2.50</span>
+                            </label>
+
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="baggingService" class="checkbox-input">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">Bagging Service</span>
+                                <span class="checkbox-price">+$0.50</span>
+                            </label>
+
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="namesNumbers" class="checkbox-input">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">Names & Numbers</span>
+                                <span class="checkbox-price">+$6.00</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Customer Information Section for GHL Integration -->
+                    <div class="form-section customer-info-section" id="customerInfoSection" style="display: none;">
+                        <h2 class="section-title">
+                            <i class="fas fa-user"></i>
+                            Contact Information
+                        </h2>
+                        
+                        <div class="input-group">
+                            <label for="customerName" class="input-label">Full Name *</label>
+                            <input type="text" id="customerName" class="input-field" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="customerEmail" class="input-label">Email Address *</label>
+                            <input type="email" id="customerEmail" class="input-field" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="customerPhone" class="input-label">Phone Number</label>
+                            <input type="tel" id="customerPhone" class="input-field" placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="projectDescription" class="input-label">Project Description</label>
+                            <textarea id="projectDescription" class="input-field textarea" rows="3" placeholder="Describe your embroidery project..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-summary">
+                    <div class="summary-header">
+                        <h2 class="summary-title">
+                            <i class="fas fa-calculator"></i>
+                            Price Summary
+                        </h2>
+                    </div>
+                    
+                    <div class="summary-content">
+                        <div class="price-tier">
+                            <span class="tier-label">Quantity Tier:</span>
+                            <span class="tier-value quantity-tier">1-3 pieces</span>
+                        </div>
+                        
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span class="price-label">Base Price (per piece):</span>
+                                <span class="price-value base-price">$15.00</span>
+                            </div>
+                            
+                            <div class="price-row">
+                                <span class="price-label">Stitch Surcharge:</span>
+                                <span class="price-value stitch-surcharge">$0.00</span>
+                            </div>
+                            
+                            <div class="price-row">
+                                <span class="price-label">Additional Services:</span>
+                                <span class="price-value additional-services">$0.00</span>
+                            </div>
+                            
+                            <div class="price-row subtotal-row">
+                                <span class="price-label">Subtotal (per piece):</span>
+                                <span class="price-value subtotal">$15.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="total-section">
+                            <div class="total-cost">
+                                <span class="total-label">Total Cost:</span>
+                                <span class="total-value">$15.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button type="button" id="resetBtn" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i>
+                                Reset
+                            </button>
+                            <button type="button" id="getQuoteBtn" class="btn btn-primary">
+                                <i class="fas fa-envelope"></i>
+                                Get Quote
+                            </button>
+                            <button type="button" id="orderBtn" class="btn btn-success" style="display: none;">
+                                <i class="fas fa-credit-card"></i>
+                                Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- GHL Integration Scripts -->
+        <div id="ghl-integration-data" style="display: none;">
+            <input type="hidden" id="ghl-contact-id" value="">
+            <input type="hidden" id="ghl-opportunity-id" value="">
+            <input type="hidden" id="ghl-webhook-url" value="">
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="script-enhanced.js"></script>
+    <script src="image-upload.js"></script>
+    <script src="ghl-integration.js"></script>
+    <script src="payment-integration.js"></script>
+</body>
+</html>
+
